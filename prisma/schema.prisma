@@ -1,0 +1,104 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+
+model User {
+  id  Int @id @default(autoincrement())
+  email String  @unique
+  password  String
+}
+
+model Category  {
+  id  Int @id @default(autoincrement())
+  name  String  @unique
+
+  products Product[]
+}
+
+enum P_STATUS {
+  ACTIVE
+  OUT_OF_STOCK
+  HIDDEN
+}
+
+model Product {
+  id  Int @id @default(autoincrement())
+  name  String
+  price Int @default(0)
+  stock Int @default(0)
+  description String
+  image String?
+  status  P_STATUS  @default(ACTIVE)
+
+  category_id Int
+  category  Category @relation(fields: [category_id], references: [id])
+
+  order_items Order_Item[]
+}
+
+enum D_TYPE {
+  FIXED
+  PERCENT
+}
+
+model Coupon {
+  code  String @id @default(uuid())
+  type  D_TYPE
+  value Int
+  min_order_amount  Int @default(0)
+  usage_limit Int @default(1)
+  remaining_uses  Int @default(1)
+  expires_at  DateTime 
+
+  orders  Order[]
+}
+
+enum O_STATUS {
+  PENDING
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+model Order{
+  id  Int @id @default(autoincrement())
+  customer  String
+  phone  String
+  adderess  String?
+  total Int
+  status  O_STATUS @default(PENDING)
+
+  coupon_code String?
+  coupon  Coupon? @relation(fields: [coupon_code], references: [code])
+  
+  orderItem Order_Item[]
+  created_at  DateTime @default(now())
+  updated_at  DateTime  @updatedAt
+
+}
+
+model Order_Item {
+  id  Int @id @default(autoincrement())
+
+  product_id  Int
+  product Product @relation(fields: [product_id], references: [id])
+  unit_price  Int
+  qty Int
+  subtotal  Int
+
+  order_id  Int
+  order Order @relation(fields: [order_id], references: [id])
+}
+
