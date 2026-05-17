@@ -15,14 +15,7 @@ export default function Page(){
 
     return(
         <div className="w-full h-full bg-background text-foreground flex justify-center items-center">
-            <div className="bg-card text-card-foreground w-100 flex flex-col items-center gap-6 border p-6 rounded-xl">
-                <h1 className="text-2xl font-semibold">Login</h1>
-                <form action={action} className="space-y-6">
-                    <Input type="email" placeholder="Enter your email" name="email"/>
-                    <Input type="password" placeholder="Enter your password" name="password"/>
-                    <Button type="submit" size={"lg"} className="w-full">Login</Button>
-                </form>
-            </div>
+            <h1>Dashboard</h1>
         </div>
     )
 }
